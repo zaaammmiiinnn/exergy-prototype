@@ -1,7 +1,40 @@
 # Project Progress & Status Tracker
 
-**Current Phase:** Live Custom Domain Active & Production Deployed (`https://exergy-solutions.com`)  
-**Last Updated:** 2026-11-04
+**Current Phase:** Phase 30 Complete — Energy & Water Divisions Distinctly Separated with Dedicated Interactive Schematics & Detailed Explanations
+**Last Updated:** 2026-11-13
+
+---
+
+- **Phase 30 (Energy & Water Domain Separation & Detailed Topic Schematics)**:
+  - **Issue Resolved**: The homepage Services section (`#services`) previously lumped services together under "Six disciplines. One integrated system." and only listed water services, leaving out Exergy's core Energy Optimization disciplines and confusing new visitors about the distinct physical differences between Energy and Water/Wastewater engineering.
+  - **Core Engineering Domain Separation**:
+    - Introduced a top-level interactive division switcher directly in `components/site/services-accordion.tsx`:
+      - `[ ⚡ Energy Optimization (5 Disciplines) ]`
+      - `[ 💧 Water & Wastewater (6 Disciplines) ]`
+    - Dynamic sticky left column:
+      - When **Energy Optimization** is selected: Displays `PILLAR 01 // THERMODYNAMICS`, headline `"Five energy disciplines. Zero wasted exergy."`, detailed explanation of Second-Law exergy reduction, and metric badges (`20–30% Utility Cut`, `0.58 kW/TR Chiller Efficiency`).
+      - When **Water & Wastewater** is selected: Displays `PILLAR 02 // WATER & WASTEWATER`, headline `"Six water disciplines. One circular system."`, detailed explanation of FEED simulation, isobaric SWRO, MBR sewage reclamation, and metric badges (`< 2.8 kWh/m³ SWRO Energy`, `Up to 98% Water Recovery`).
+  - **Detailed Customer-Friendly Explanations ("Explain It in Detail")**:
+    - For all 11 topics, integrated an intuitive breakdown designed for non-technical executives and facility managers:
+      - 📌 **The Operational Challenge** (clearly explaining root cause physics, entropy destruction, or equipment degradation).
+      - 💡 **Exergy Intervention** (explaining the turnkey engineering measures).
+      - 📊 **Key Deliverables & KPIs** (3 verified bullet points with green checkmarks).
+  - **Dedicated Interactive Visual Illustrations / Schematics for EVERY Discipline**:
+    - Designed and implemented 5 dedicated, animated SVG schematics in `components/site/service-schematics.tsx`:
+      1. `CoolingOptimizationSchematic`: Chilled-water loop, primary/secondary Delta-T syndrome correction (restoring ΔT 6.0°C from 2.8°C), condenser water relief (32°C down to 27.5°C), and live COP lift (4.1 ➔ 6.2).
+      2. `BoilerSteamSchematic`: O2-trim boiler burner, 10 bar steam header, flue gas condensing economizer (220°C ➔ 105°C), ultrasonic steam trap telemetry, and 92% high-rate condensate return at 95°C.
+      3. `IndustrialDryingSchematic`: Industrial spray dryer / kiln chamber, moist 85°C wet exhaust extraction, air-to-air latent heat exchanger, and fresh intake air preheated from 25°C to 68°C with zero extra fuel.
+      4. `WasteHeatRecoverySchematic`: 360°C exhaust gas capture (2.4 MWth raw heat), Organic Rankine Cycle (ORC) turbine generating 380 kWe clean power, and industrial absorption chiller integration for 7°C chilled water.
+      5. `PinchAnalysisSchematic`: Second-Law Hot & Cold Composite Curves, strict Pinch Point marker ($\Delta T_{\min} = 10^\circ\text{C}$), above-pinch heating utility, below-pinch cooling utility, eliminating 30–45% of external heating/cooling demand.
+    - Preserved all 6 dedicated water schematics: `EngineeringDesignSchematic`, `WaterTreatmentSchematic`, `WaterQualitySchematic`, `DesalinationSchematic`, `WasteValorisationSchematic`, and `MunicipalWastewaterSchematic`.
+  - **Comprehensive Portfolio Alignment**:
+    - Expanded `content/seed/services.ts` to include all 11 services with rich thermodynamic principles, video chapters, equipment scopes, and ROI payback metrics.
+    - Updated `/services` page (`app/services/page.tsx`) to clearly group services under **Division 01 // Industrial Energy & Thermodynamics** and **Division 02 // Water, Wastewater & Desalination**.
+  - **Verification & Deployment**:
+    - TypeScript strict typecheck passed cleanly (`npx tsc --noEmit`).
+    - All 36 unit and integration tests passed (`npm test`).
+    - OpenNext build generated static pages (51/51) and bundled worker (`.open-next/worker.js`).
+    - Deployed to Cloudflare Workers (`CI=true npx opennextjs-cloudflare deploy`), Current Version ID: `772d331e-491f-4f5e-8199-a762b87011ea`.
 
 ---
 

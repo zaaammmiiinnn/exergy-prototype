@@ -83,26 +83,56 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      {/* Services Grid */}
+      {/* Services Grid with Clear Division Separation */}
       <section className="py-20 bg-slate-50 text-slate-900">
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="mb-12 max-w-2xl space-y-2">
-            <span className="text-xs font-mono uppercase text-teal-700 tracking-wider font-semibold">
-              Complete Service Portfolio
-            </span>
-            <h2 className="text-3xl font-bold text-slate-900">
-              Our {services.length} Engineering Solutions
-            </h2>
-            <p className="text-sm text-slate-600">
-              Each service is engineered with guaranteed performance metrics and turnkey implementation.
-            </p>
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
+          
+          {/* DIVISION 1: ENERGY OPTIMIZATION */}
+          <div>
+            <div className="mb-10 max-w-3xl space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-100/70 border border-cyan-200 text-cyan-800 text-xs font-mono font-semibold uppercase tracking-wider">
+                <span>⚡ Division 01 // Industrial Energy &amp; Thermodynamics</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
+                Energy Optimization &amp; Thermal Systems
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Re-engineering chillers, steam boilers, drying cycles, and heat exchanger networks using Second-Law Pinch Analysis — eliminating thermodynamic destruction and slashing facility power and fuel bills by 20–30%.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {services
+                .filter((s) => ["cooling", "heating", "drying", "waste-heat", "process"].includes(s.slug))
+                .map((service, index) => (
+                  <ServiceCard key={service.id || service.slug} service={service} index={index} />
+                ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <ServiceCard key={service.id || service.slug} service={service} index={index} />
-            ))}
+          {/* DIVISION 2: WATER & WASTEWATER */}
+          <div className="pt-8 border-t border-slate-200">
+            <div className="mb-10 max-w-3xl space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100/70 border border-teal-200 text-teal-800 text-xs font-mono font-semibold uppercase tracking-wider">
+                <span>💧 Division 02 // Water, Wastewater &amp; Desalination</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
+                Water, Wastewater &amp; Resource Recovery
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Turnkey FEED modeling, modular treatment skids, high-recovery SWRO/BWRO with isobaric energy recovery, MBR sewage reclamation, and Zero Liquid Discharge (ZLD) effluent valorisation.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {services
+                .filter((s) => !["cooling", "heating", "drying", "waste-heat", "process"].includes(s.slug))
+                .map((service, index) => (
+                  <ServiceCard key={service.id || service.slug} service={service} index={index} />
+                ))}
+            </div>
           </div>
+
         </div>
       </section>
 

@@ -2,7 +2,25 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Compass, Filter, Sparkles, Waves, Recycle, Building2, CheckCircle2, ArrowRight } from "lucide-react";
+import {
+  Compass,
+  Filter,
+  Sparkles,
+  Waves,
+  Recycle,
+  Building2,
+  CheckCircle2,
+  ArrowRight,
+  Snowflake,
+  Flame,
+  Wind,
+  Zap,
+  Activity,
+  Layers,
+  ThermometerSnowflake,
+  TrendingDown,
+  Gauge,
+} from "lucide-react";
 
 interface SchematicProps {
   className?: string;
@@ -333,9 +351,305 @@ export function MunicipalWastewaterSchematic({ className = "" }: SchematicProps)
 }
 
 // ═════════════════════════════════════════════════════════════════════════
+// 7. COOLING & CHILLED WATER OPTIMIZATION SCHEMATIC (ENERGY)
+// ═════════════════════════════════════════════════════════════════════════
+export function CoolingOptimizationSchematic({ className = "" }: SchematicProps) {
+  return (
+    <div className={`w-full bg-slate-900/95 border border-slate-700/60 p-4 sm:p-5 rounded-xl shadow-lg relative overflow-hidden text-slate-100 ${className}`}>
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-slate-700/60 pb-2 mb-3">
+        <div className="flex items-center gap-2">
+          <Snowflake className="w-4 h-4 text-cyan-400" />
+          <span className="text-xs font-bold tracking-wide text-white">Chiller Lift & Delta-T Syndrome Correction</span>
+        </div>
+        <span className="text-[10px] font-semibold text-cyan-300 bg-cyan-950/60 border border-cyan-700/50 px-2 py-0.5 rounded-full">
+          HVAC & Industrial Cooling
+        </span>
+      </div>
+
+      <svg viewBox="0 0 340 155" fill="none" className="w-full h-auto select-none">
+        {/* Chilled Water Loop */}
+        <path d="M 25 45 L 115 45" stroke="#0284C7" strokeWidth="3" />
+        <text x="65" y="38" fill="#7DD3FC" fontSize="7" fontWeight="bold">Supply 6.5°C</text>
+
+        {/* Chiller Unit */}
+        <g transform="translate(115, 25)">
+          <rect width="90" height="52" rx="8" fill="#082F49" stroke="#0284C7" strokeWidth="1.5" />
+          <text x="45" y="18" fill="#BAE6FD" fontSize="8" fontWeight="bold" textAnchor="middle">Chiller + VFD</text>
+          <text x="45" y="30" fill="#38BDF8" fontSize="7" textAnchor="middle">Lift Optimization</text>
+          <text x="45" y="42" fill="#4ADE80" fontSize="7" fontWeight="bold" textAnchor="middle">COP: 4.1 ➔ 6.2</text>
+        </g>
+
+        {/* Chilled Water Return */}
+        <path d="M 205 45 L 315 45" stroke="#38BDF8" strokeWidth="3" />
+        <text x="245" y="38" fill="#BAE6FD" fontSize="7" fontWeight="bold">Return 12.5°C</text>
+
+        {/* Delta-T Syndrome Diagnostic Box */}
+        <g transform="translate(25, 90)">
+          <rect width="135" height="42" rx="6" fill="#1E293B" stroke="#475569" strokeWidth="1" />
+          <text x="12" y="17" fill="#94A3B8" fontSize="7" fontWeight="bold">Baseline Delta-T: 2.8°C</text>
+          <text x="12" y="27" fill="#F87171" fontSize="6.5">Excess Pumping &amp; Poor Lift</text>
+          <text x="12" y="37" fill="#38BDF8" fontSize="6.5" fontWeight="bold">Exergy Restored: ΔT 6.0°C</text>
+        </g>
+
+        {/* Condenser Relief & Tower Optimization */}
+        <g transform="translate(180, 90)">
+          <rect width="135" height="42" rx="6" fill="#042F2E" stroke="#0D9488" strokeWidth="1" />
+          <text x="12" y="17" fill="#5EEAD4" fontSize="7" fontWeight="bold">Condenser Water Relief</text>
+          <text x="12" y="27" fill="#99F6E4" fontSize="6.5">Approach: 32°C ➔ 27.5°C</text>
+          <text x="12" y="37" fill="#4ADE80" fontSize="6.5" fontWeight="bold">-28% Chiller Compressor kW</text>
+        </g>
+
+        {/* Connecting pulse */}
+        <path d="M 160 77 L 160 90" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="3 2" />
+      </svg>
+
+      <div className="flex items-center justify-between pt-2 border-t border-slate-700/50 text-[11px] text-slate-300">
+        <span className="flex items-center gap-1.5">
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+          Benchmarked to 0.58 kW/TR
+        </span>
+        <span className="font-semibold text-cyan-300">Payback: 9–14 Months</span>
+      </div>
+    </div>
+  );
+}
+
+// ═════════════════════════════════════════════════════════════════════════
+// 8. HEATING, BOILER & STEAM OPTIMIZATION SCHEMATIC (ENERGY)
+// ═════════════════════════════════════════════════════════════════════════
+export function BoilerSteamSchematic({ className = "" }: SchematicProps) {
+  return (
+    <div className={`w-full bg-slate-900/95 border border-slate-700/60 p-4 sm:p-5 rounded-xl shadow-lg relative overflow-hidden text-slate-100 ${className}`}>
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-slate-700/60 pb-2 mb-3">
+        <div className="flex items-center gap-2">
+          <Flame className="w-4 h-4 text-amber-500" />
+          <span className="text-xs font-bold tracking-wide text-white">Boiler Flue Gas Economizer &amp; High-Rate Condensate</span>
+        </div>
+        <span className="text-[10px] font-semibold text-amber-300 bg-amber-950/60 border border-amber-700/50 px-2 py-0.5 rounded-full">
+          Industrial Steam Systems
+        </span>
+      </div>
+
+      <svg viewBox="0 0 340 155" fill="none" className="w-full h-auto select-none">
+        {/* Steam Boiler */}
+        <g transform="translate(20, 35)">
+          <rect width="80" height="65" rx="8" fill="#451A03" stroke="#D97706" strokeWidth="1.5" />
+          <text x="40" y="24" fill="#FDE68A" fontSize="8.5" fontWeight="bold" textAnchor="middle">Steam Boiler</text>
+          <text x="40" y="38" fill="#FBBF24" fontSize="7" textAnchor="middle">O2-Trim Burner</text>
+          <text x="40" y="52" fill="#4ADE80" fontSize="7" fontWeight="bold" textAnchor="middle">88% Eff.</text>
+        </g>
+
+        {/* High-Pressure Steam Flow */}
+        <path d="M 100 50 L 165 50" stroke="#F59E0B" strokeWidth="3" />
+        <text x="132" y="44" fill="#FDE68A" fontSize="7" fontWeight="bold" textAnchor="middle">10 bar HP Steam</text>
+
+        {/* Process Load & Steam Trap Array */}
+        <g transform="translate(165, 30)">
+          <rect width="85" height="42" rx="6" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
+          <text x="42" y="18" fill="#E2E8F0" fontSize="7.5" fontWeight="bold" textAnchor="middle">Process Demand</text>
+          <text x="42" y="32" fill="#94A3B8" fontSize="6.5" textAnchor="middle">Ultrasonic Traps</text>
+        </g>
+
+        {/* Flue Gas Stack & Economizer */}
+        <g transform="translate(20, 108)">
+          <rect width="115" height="36" rx="6" fill="#1C1917" stroke="#78716C" strokeWidth="1" />
+          <text x="10" y="16" fill="#FDBA74" fontSize="7" fontWeight="bold">Flue Gas Economizer</text>
+          <text x="10" y="27" fill="#A8A29E" fontSize="6.5">220°C ➔ 105°C Stack Temp</text>
+        </g>
+
+        {/* High-Rate Condensate Return */}
+        <g transform="translate(165, 88)">
+          <rect width="155" height="45" rx="6" fill="#042F2E" stroke="#0D9488" strokeWidth="1.5" />
+          <text x="12" y="18" fill="#5EEAD4" fontSize="7.5" fontWeight="bold">92% Condensate Return</text>
+          <text x="12" y="29" fill="#99F6E4" fontSize="6.5">Feedwater pre-heated to 95°C</text>
+          <text x="12" y="39" fill="#4ADE80" fontSize="6.5" fontWeight="bold">-18% Boiler Fuel Burn</text>
+        </g>
+
+        {/* Return Arrow from Condensate to Boiler */}
+        <path d="M 165 110 L 140 110" stroke="#0D9488" strokeWidth="2" strokeDasharray="3 2" />
+      </svg>
+
+      <div className="flex items-center justify-between pt-2 border-t border-slate-700/50 text-[11px] text-slate-300">
+        <span className="flex items-center gap-1.5">
+          <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
+          Zero Steam Blow-Through &amp; Flash Recovery
+        </span>
+        <span className="font-semibold text-amber-400">Payback: 8–14 Months</span>
+      </div>
+    </div>
+  );
+}
+
+// ═════════════════════════════════════════════════════════════════════════
+// 9. INDUSTRIAL DRYING PROCESSES SCHEMATIC (ENERGY)
+// ═════════════════════════════════════════════════════════════════════════
+export function IndustrialDryingSchematic({ className = "" }: SchematicProps) {
+  return (
+    <div className={`w-full bg-slate-900/95 border border-slate-700/60 p-4 sm:p-5 rounded-xl shadow-lg relative overflow-hidden text-slate-100 ${className}`}>
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-slate-700/60 pb-2 mb-3">
+        <div className="flex items-center gap-2">
+          <Wind className="w-4 h-4 text-emerald-400" />
+          <span className="text-xs font-bold tracking-wide text-white">Latent Heat Exhaust Recovery &amp; Moisture Control</span>
+        </div>
+        <span className="text-[10px] font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-700/50 px-2 py-0.5 rounded-full">
+          Drying &amp; Dewatering
+        </span>
+      </div>
+
+      <svg viewBox="0 0 340 155" fill="none" className="w-full h-auto select-none">
+        {/* Industrial Dryer Chamber */}
+        <g transform="translate(20, 30)">
+          <rect width="110" height="60" rx="8" fill="#064E3B" stroke="#059669" strokeWidth="1.5" />
+          <text x="55" y="22" fill="#A7F3D0" fontSize="8" fontWeight="bold" textAnchor="middle">Dryer / Spray Kiln</text>
+          <text x="55" y="36" fill="#D1FAE5" fontSize="7" textAnchor="middle">Thermal Dewatering</text>
+          <text x="55" y="50" fill="#6EE7B7" fontSize="7" fontWeight="bold" textAnchor="middle">Target Moisture: ±0.3%</text>
+        </g>
+
+        {/* Hot Moist Exhaust Stream */}
+        <path d="M 130 50 L 195 50" stroke="#F59E0B" strokeWidth="3" />
+        <text x="162" y="42" fill="#FDE68A" fontSize="7" fontWeight="bold" textAnchor="middle">85°C Wet Air</text>
+
+        {/* Heat Recovery Heat Exchanger */}
+        <g transform="translate(195, 25)">
+          <rect width="125" height="65" rx="8" fill="#1E293B" stroke="#3B82F6" strokeWidth="1.5" />
+          <text x="62" y="18" fill="#93C5FD" fontSize="8" fontWeight="bold" textAnchor="middle">Air-to-Air Exchanger</text>
+          <text x="62" y="32" fill="#E2E8F0" fontSize="7" textAnchor="middle">Latent Heat Recapture</text>
+          <text x="62" y="46" fill="#4ADE80" fontSize="7" fontWeight="bold" textAnchor="middle">68% Enthalpy Recycled</text>
+          <text x="62" y="58" fill="#94A3B8" fontSize="6" textAnchor="middle">Clean Condensed Water Out</text>
+        </g>
+
+        {/* Preheated Fresh Air Stream returning */}
+        <path d="M 230 90 L 230 115 L 75 115 L 75 90" stroke="#10B981" strokeWidth="2.5" strokeDasharray="4 3" />
+        <text x="155" y="128" fill="#6EE7B7" fontSize="7" fontWeight="bold" textAnchor="middle">Fresh Air Pre-Heated 25°C ➔ 68°C (Zero Extra Fuel)</text>
+      </svg>
+
+      <div className="flex items-center justify-between pt-2 border-t border-slate-700/50 text-[11px] text-slate-300">
+        <span className="flex items-center gap-1.5">
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+          Specific Energy Reduced by 25–30% kWh/kg
+        </span>
+        <span className="font-semibold text-emerald-400">Payback: 10–15 Months</span>
+      </div>
+    </div>
+  );
+}
+
+// ═════════════════════════════════════════════════════════════════════════
+// 10. WASTE HEAT RECOVERY & CASCADING SCHEMATIC (ENERGY)
+// ═════════════════════════════════════════════════════════════════════════
+export function WasteHeatRecoverySchematic({ className = "" }: SchematicProps) {
+  return (
+    <div className={`w-full bg-slate-900/95 border border-slate-700/60 p-4 sm:p-5 rounded-xl shadow-lg relative overflow-hidden text-slate-100 ${className}`}>
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-slate-700/60 pb-2 mb-3">
+        <div className="flex items-center gap-2">
+          <Zap className="w-4 h-4 text-amber-400" />
+          <span className="text-xs font-bold tracking-wide text-white">Waste Heat to Power (ORC) &amp; Absorption Chilling</span>
+        </div>
+        <span className="text-[10px] font-semibold text-amber-300 bg-amber-950/60 border border-amber-700/50 px-2 py-0.5 rounded-full">
+          Thermal Cascading
+        </span>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2.5 py-2 text-center">
+        <div className="bg-slate-800/80 border border-slate-700 p-2.5 rounded-lg">
+          <div className="text-[10px] font-bold text-amber-400">HEAT SOURCE</div>
+          <div className="text-xs font-bold text-white mt-1">360°C Exhaust</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Kiln / Engine Flue</div>
+          <div className="text-[10px] text-amber-300 font-semibold mt-1">2.4 MWth Raw Heat</div>
+        </div>
+
+        <div className="bg-cyan-950/40 border border-cyan-700/60 p-2.5 rounded-lg">
+          <div className="text-[10px] font-bold text-cyan-400">CONVERSION</div>
+          <div className="text-xs font-bold text-white mt-1">ORC + Absorption</div>
+          <div className="text-[10px] text-cyan-200 mt-0.5">Thermodynamic Cycle</div>
+          <div className="text-[10px] text-emerald-400 font-semibold mt-1">78% Exergy Capture</div>
+        </div>
+
+        <div className="bg-emerald-950/40 border border-emerald-700/60 p-2.5 rounded-lg">
+          <div className="text-[10px] font-bold text-emerald-400">FREE USEFUL WORK</div>
+          <div className="text-xs font-bold text-white mt-1">380 kWe Power</div>
+          <div className="text-[10px] text-emerald-200 mt-0.5">+ 7°C Chilled Water</div>
+          <div className="text-[10px] text-emerald-300 font-semibold mt-1">Zero Grid Tariff</div>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between pt-2 border-t border-slate-700/50 text-[11px] text-slate-300">
+        <span className="flex items-center gap-1.5">
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+          Converts Unusable Reject Heat into High-Value Electricity
+        </span>
+        <span className="font-semibold text-emerald-400">Payback: 12–18 Months</span>
+      </div>
+    </div>
+  );
+}
+
+// ═════════════════════════════════════════════════════════════════════════
+// 11. PROCESS INTEGRATION & PINCH ANALYSIS SCHEMATIC (ENERGY)
+// ═════════════════════════════════════════════════════════════════════════
+export function PinchAnalysisSchematic({ className = "" }: SchematicProps) {
+  return (
+    <div className={`w-full bg-slate-900/95 border border-slate-700/60 p-4 sm:p-5 rounded-xl shadow-lg relative overflow-hidden text-slate-100 ${className}`}>
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-slate-700/60 pb-2 mb-3">
+        <div className="flex items-center gap-2">
+          <Layers className="w-4 h-4 text-teal-400" />
+          <span className="text-xs font-bold tracking-wide text-white">Composite Curves &amp; Pinch Point (ΔT min)</span>
+        </div>
+        <span className="text-[10px] font-semibold text-teal-300 bg-teal-950/60 border border-teal-700/50 px-2 py-0.5 rounded-full">
+          Second-Law Optimization
+        </span>
+      </div>
+
+      <svg viewBox="0 0 340 155" fill="none" className="w-full h-auto select-none">
+        {/* Hot Composite Curve (Red/Orange) */}
+        <path d="M 40 30 Q 150 55 240 100 L 300 120" stroke="#EF4444" strokeWidth="2.5" />
+        <text x="50" y="24" fill="#FCA5A5" fontSize="7.5" fontWeight="bold">Hot Composite (Heat Sources)</text>
+
+        {/* Cold Composite Curve (Blue/Teal) */}
+        <path d="M 40 60 Q 150 85 240 130 L 300 145" stroke="#06B6D4" strokeWidth="2.5" />
+        <text x="210" y="148" fill="#67E8F9" fontSize="7.5" fontWeight="bold">Cold Composite (Heat Sinks)</text>
+
+        {/* Pinch Point Marker */}
+        <line x1="160" y1="20" x2="160" y2="135" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="3 3" />
+        <circle cx="160" cy="58" r="4" fill="#FBBF24" />
+        <circle cx="160" cy="88" r="4" fill="#FBBF24" />
+        <text x="165" y="75" fill="#FDE68A" fontSize="7" fontWeight="bold">PINCH (ΔT min = 10°C)</text>
+
+        {/* Above Pinch: Minimum Heating Utility */}
+        <g transform="translate(30, 80)">
+          <rect width="90" height="34" rx="4" fill="#7F1D1D" stroke="#EF4444" strokeWidth="1" />
+          <text x="45" y="14" fill="#FECACA" fontSize="7" fontWeight="bold" textAnchor="middle">Above Pinch</text>
+          <text x="45" y="26" fill="#F87171" fontSize="6.5" textAnchor="middle">Min Heating Utility</text>
+        </g>
+
+        {/* Below Pinch: Minimum Cooling Utility */}
+        <g transform="translate(225, 30)">
+          <rect width="95" height="34" rx="4" fill="#0E3A42" stroke="#06B6D4" strokeWidth="1" />
+          <text x="47" y="14" fill="#CFFAFE" fontSize="7" fontWeight="bold" textAnchor="middle">Below Pinch</text>
+          <text x="47" y="26" fill="#38BDF8" fontSize="6.5" textAnchor="middle">Min Cooling Utility</text>
+        </g>
+      </svg>
+
+      <div className="flex items-center justify-between pt-2 border-t border-slate-700/50 text-[11px] text-slate-300">
+        <span className="flex items-center gap-1.5">
+          <CheckCircle2 className="w-3.5 h-3.5 text-teal-400" />
+          Eliminates 30–45% of External Heating &amp; Cooling
+        </span>
+        <span className="font-semibold text-teal-300">Payback: 6–12 Months</span>
+      </div>
+    </div>
+  );
+}
+
+// ═════════════════════════════════════════════════════════════════════════
 // BACKWARDS-COMPATIBLE ALIASES FOR LEGACY IMPORTS
 // ═════════════════════════════════════════════════════════════════════════
-export const CoolingSchematic = EngineeringDesignSchematic;
-export const HeatingSchematic = WasteValorisationSchematic;
+export const CoolingSchematic = CoolingOptimizationSchematic;
+export const HeatingSchematic = BoilerSteamSchematic;
 export const WaterSchematic = WaterTreatmentSchematic;
-export const ProcessIntegrationSchematic = DesalinationSchematic;
+export const ProcessIntegrationSchematic = PinchAnalysisSchematic;

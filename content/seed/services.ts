@@ -30,8 +30,258 @@ export interface ServiceSeed {
 }
 
 export const servicesSeed: ServiceSeed[] = [
-  {
+{
     id: "srv-001",
+    slug: "cooling",
+    title: "Cooling optimization",
+    summary: "Chilled water, refrigeration and HVAC networks re-engineered for minimum exergy loss and lower peak demand.",
+    body_md: "Chilled water, refrigeration and HVAC networks re-engineered for minimum exergy loss and lower peak demand. In high-ambient Gulf environments, cooling represents up to 65% of facility electricity consumption. We analyze heat dissipation and refrigeration lift cycles to minimize thermodynamic irreversibility.",
+    highlights: [
+      "Chilled water & cooling tower balancing",
+      "Refrigeration cycle exergy recovery",
+      "Lower peak electricity demand charges",
+      "Dynamic load matching & reset controls"
+    ],
+    hero_image: "https://images.hostinger.com/e5c328ee-2778-4da7-ba8a-5e933f55fcfa.png",
+    icon: "Snowflake",
+    position: 1,
+    is_published: true,
+    locale: "en",
+    seo_title: "Cooling Optimization | Exergy Solutions",
+    seo_description: "Chilled water, refrigeration and HVAC networks re-engineered for minimum exergy loss and lower peak demand.",
+    video_url: "/videos/cooling.mp4",
+    video_poster: "https://images.hostinger.com/e5c328ee-2778-4da7-ba8a-5e933f55fcfa.png",
+    video_title: "Chiller Network & Thermodynamic Lift Optimization",
+    video_duration: "3:12",
+    video_chapters: [
+      {
+        time: "0:00",
+        title: "Baseline Lift Irreversibility",
+        description: "Diagnosing compressor head pressure and unnecessary temperature lift causing excessive entropy destruction."
+      },
+      {
+        time: "1:15",
+        title: "Delta-T Syndrome Mitigation",
+        description: "Re-balancing primary/secondary hydraulic loops to restore designed return chilled water temperatures."
+      },
+      {
+        time: "2:20",
+        title: "Dynamic Reset & M&V Verification",
+        description: "Implementing condenser water relief algorithms with guaranteed 0.58 kW/TR operating performance."
+      }
+    ],
+    thermodynamic_principle: "Carnot cop analysis reveals that every 1°C increase in evaporating temperature or 1°C reduction in condensing temperature yields a 2.5–3.5% reduction in compressor power. We minimize the thermodynamic lift between source and sink, cutting irreversible exergy destruction (T₀·S_gen) across heat exchangers.",
+    sec_kpi: "Reduces specific power from typical 0.85–0.95 kW/TR down to 0.55–0.62 kW/TR measured across entire plant envelope.",
+    equipment_scope: [
+      "Centrifugal & magnetic bearing chillers with variable lift geometry",
+      "Variable-speed primary hydraulic pumping stations",
+      "Low-approach crossflow cooling towers with ECM fan arrays",
+      "Automated thermodynamic delta-T balancing valves and enthalpy sensors"
+    ],
+    roi_payback: "Typical simple payback between 14 to 22 months, backed by contractual performance guarantees against pre-audit baseline."
+  },
+{
+    id: "srv-002",
+    slug: "heating",
+    title: "Heating & steam",
+    summary: "Boiler, steam and hot-water systems integrated with heat recovery to reclaim energy otherwise sent to atmosphere.",
+    body_md: "Boiler, steam and hot-water systems integrated with heat recovery to reclaim energy otherwise sent to atmosphere. Generating high-pressure steam simply to satisfy low-temperature wash or space heating is a massive destruction of exergy. We diagnose high-pressure steam drop irreversibility and capture high-grade heat.",
+    highlights: [
+      "High-pressure to low-pressure steam exergy preservation",
+      "Flue-gas economizer & condensate heat recovery",
+      "Steam trap monitoring & flash steam reuse",
+      "Boiler combustion efficiency tuning"
+    ],
+    hero_image: "https://images.hostinger.com/7953796b-93b0-49f3-8314-6db64a5896f2.png",
+    icon: "Flame",
+    position: 2,
+    is_published: true,
+    locale: "en",
+    seo_title: "Heating & Steam Optimization | Exergy Solutions",
+    seo_description: "Boiler, steam and hot-water systems integrated with heat recovery to reclaim energy otherwise sent to atmosphere.",
+    video_url: "/videos/heating.mp4",
+    video_poster: "https://images.hostinger.com/7953796b-93b0-49f3-8314-6db64a5896f2.png",
+    video_title: "Industrial Steam Traps & Exergy Preservation",
+    video_duration: "2:45",
+    video_chapters: [
+      {
+        time: "0:00",
+        title: "Steam Throttling Exergy Destruction",
+        description: "Evaluating pressure-reducing valves (PRVs) that destroy useful work without producing shaft work."
+      },
+      {
+        time: "1:02",
+        title: "Condensate & Flash Steam Cascading",
+        description: "Installing thermal recompression and flash vessels to repurpose low-pressure latent enthalpy."
+      },
+      {
+        time: "2:05",
+        title: "Condensing Flue Economizers",
+        description: "Subcooling flue gas below acid dew point using duplex stainless heat recovery to boost efficiency past 94%."
+      }
+    ],
+    thermodynamic_principle: "While a standard boiler claims 80% First-Law combustion efficiency, its Second-Law exergy efficiency is often below 35% because chemical fuel at 1,500°C is degraded into steam at 180°C. We recover high-grade work potential via micro-turbines and sub-dewpoint latent economizers.",
+    sec_kpi: "Reclaims 12–28% of total fuel input, increasing overall system thermal efficiency to > 93% on LHV basis.",
+    equipment_scope: [
+      "Direct-contact and condensing flue-gas heat recovery economizers",
+      "Thermocompressors and Mechanical Vapor Recompression (MVR) units",
+      "Closed-loop high-temperature pressurized condensate return stations",
+      "Acoustic ultrasonic continuous steam trap monitoring networks"
+    ],
+    roi_payback: "Payback delivered in 11 to 18 months through direct fuel expenditure reduction and water demineralization savings."
+  },
+{
+    id: "srv-003",
+    slug: "drying",
+    title: "Drying processes",
+    summary: "Thermal and mechanical dewatering redesigned to cut the single largest energy cost in paper and processing.",
+    body_md: "Thermal and mechanical dewatering redesigned to cut the single largest energy cost in paper and processing. Evaporating water thermally requires ~2,260 kJ/kg, whereas mechanical dewatering requires less than 50 kJ/kg. We optimize air exchange humidity ratios and latent heat recovery.",
+    highlights: [
+      "Mechanical vs thermal dewatering pinch balance",
+      "Hood exhaust heat recovery & heat pumps",
+      "Target moisture uniformity controls",
+      "Reduction of drying cycle specific energy consumption"
+    ],
+    hero_image: "https://images.hostinger.com/2025f758-1013-44c6-b723-1117c9aa2810.png",
+    icon: "Wind",
+    position: 3,
+    is_published: true,
+    locale: "en",
+    seo_title: "Drying Process Optimization | Exergy Solutions",
+    seo_description: "Thermal and mechanical dewatering redesigned to cut the single largest energy cost in paper and processing.",
+    video_url: "/videos/drying.mp4",
+    video_poster: "https://images.hostinger.com/2025f758-1013-44c6-b723-1117c9aa2810.png",
+    video_title: "Thermal & Mechanical Dewatering Optimization",
+    video_duration: "3:40",
+    video_chapters: [
+      {
+        time: "0:00",
+        title: "Evaporative Latent Energy Mapping",
+        description: "Psychrometric evaluation of exhaust air mass flows, relative humidity, and enthalpy loss."
+      },
+      {
+        time: "1:20",
+        title: "Mechanical Dewatering Optimization",
+        description: "Maximizing press nip pressure and vacuum efficiency prior to the thermal dryer section."
+      },
+      {
+        time: "2:35",
+        title: "Industrial High-Lift Heat Pumps",
+        description: "Capturing moist exhaust air and upgrading latent heat to produce 85°C process water."
+      }
+    ],
+    thermodynamic_principle: "Psychrometric exergy optimization balances dry-bulb temperature and humidity ratio to maximize moisture carrying capacity per kilogram of dry air while recovering the latent heat of vaporization through cascading air preheaters and thermal vapor recompression.",
+    sec_kpi: "Reduces specific steam consumption in paper and processing from 1.6 kg steam/kg water evaporated to below 1.15 kg steam/kg.",
+    equipment_scope: [
+      "Closed dryer hood dewpoint control and variable exhaust damper automation",
+      "High-temperature industrial heat pumps (up to 120°C delivery)",
+      "Multi-stage air-to-air heat pipe recuperators",
+      "Infrared moisture profiling and automated trim re-moisturizers"
+    ],
+    roi_payback: "16 to 24 months, with capacity debottlenecking enabling up to 15% increased machine line throughput."
+  },
+{
+    id: "srv-004",
+    slug: "waste-heat",
+    title: "Waste-heat recovery",
+    summary: "Cascade low-grade heat between processes so one stream’s reject becomes another’s supply.",
+    body_md: "Cascade low-grade heat between processes so one stream’s reject becomes another’s supply. Industrial facilities discharge immense quantities of sensible and latent heat into cooling towers and stacks. Low-grade thermal energy is elevated or used directly in district loops.",
+    highlights: [
+      "Thermal pinch matching for source-to-sink cascading",
+      "Organic Rankine Cycle (ORC) power generation",
+      "Industrial absorption chillers driven by waste heat",
+      "Heat pipe and plate heat exchanger retrofits"
+    ],
+    hero_image: "https://images.hostinger.com/7953796b-93b0-49f3-8314-6db64a5896f2.png",
+    icon: "Recycle",
+    position: 4,
+    is_published: true,
+    locale: "en",
+    seo_title: "Waste-Heat Recovery | Exergy Solutions",
+    seo_description: "Cascade low-grade heat between processes so one stream’s reject becomes another’s supply.",
+    video_url: "/videos/waste-heat.mp4",
+    video_poster: "https://images.hostinger.com/7953796b-93b0-49f3-8314-6db64a5896f2.png",
+    video_title: "Pinch Cascading & Organic Rankine Cycle Systems",
+    video_duration: "3:05",
+    video_chapters: [
+      {
+        time: "0:00",
+        title: "Sensible Stack Heat Audit",
+        description: "Thermographic and mass-flow analysis of high-temperature exhaust stacks and furnace discharge."
+      },
+      {
+        time: "1:05",
+        title: "Organic Rankine Cycle Integration",
+        description: "Using low-boiling-point working fluids to generate on-site zero-emission electricity from 110°C heat."
+      },
+      {
+        time: "2:10",
+        title: "Waste-Heat Driven Absorption Chillers",
+        description: "Producing 7°C chilled water using waste heat to displace electric centrifugal chiller loads."
+      }
+    ],
+    thermodynamic_principle: "Exergy of a heat stream depends on its temperature relative to ambient: Ex = Q · (1 - T₀/T). Rather than venting thermal energy below 150°C as 'unusable', we match low-temperature sources to appropriate heat sinks, producing electricity, hot water, or absorption refrigeration.",
+    sec_kpi: "Converts 8–18% of low-grade thermal waste into on-site net electrical power or 65% into sub-ambient refrigeration.",
+    equipment_scope: [
+      "Organic Rankine Cycle (ORC) turbo-generators (50 kW to 2 MW)",
+      "Single and double-effect LiBr-H₂O absorption chillers",
+      "Superconducting thermal heat pipe exchangers with low pressure drop",
+      "Wide-gap welded plate heat exchangers for particulate-laden industrial streams"
+    ],
+    roi_payback: "20 to 30 months, unlocking clean distributed power and permanent boiler/chiller opex reduction."
+  },
+{
+    id: "srv-005",
+    slug: "process",
+    title: "Process integration",
+    summary: "Whole-plant pinch and exergy integration unifying capex and opex decisions across energy and water.",
+    body_md: "Whole-plant pinch and exergy integration unifying capex and opex decisions across energy and water. Treating utility systems as isolated islands creates massive systemic inefficiency. Comprehensive thermodynamic modeling of entire industrial complexes reveals optimal cascading networks.",
+    highlights: [
+      "Comprehensive plant-wide pinch analysis",
+      "Combined utility network optimization",
+      "Capex right-sizing before capital expansion",
+      "Turnkey guaranteed performance delivery"
+    ],
+    hero_image: "https://images.hostinger.com/e5c328ee-2778-4da7-ba8a-5e933f55fcfa.png",
+    icon: "Network",
+    position: 5,
+    is_published: true,
+    locale: "en",
+    seo_title: "Process Integration | Exergy Solutions",
+    seo_description: "Whole-plant pinch and exergy integration unifying capex and opex decisions across energy and water.",
+    video_url: "/videos/process.mp4",
+    video_poster: "https://images.hostinger.com/e5c328ee-2778-4da7-ba8a-5e933f55fcfa.png",
+    video_title: "Whole-Plant Pinch Composite Curves & HEN Synthesis",
+    video_duration: "3:35",
+    video_chapters: [
+      {
+        time: "0:00",
+        title: "Hot and Cold Composite Curves",
+        description: "Plotting enthalpy versus temperature across all facility streams to locate the exact Pinch point."
+      },
+      {
+        time: "1:25",
+        title: "Heat Exchanger Network (HEN) Synthesis",
+        description: "Re-configuring heat exchange paths strictly respecting the golden rule: never transfer heat across the pinch."
+      },
+      {
+        time: "2:40",
+        title: "Capex Right-Sizing for Capital Projects",
+        description: "Downsizing boilers, chillers, and substations prior to procurement, saving upfront capital."
+      }
+    ],
+    thermodynamic_principle: "Pinch analysis provides a rigorous thermodynamic methodology for guaranteeing minimum utility targets (QH,min and QC,min) before designing the network. Transferring heat across the pinch point doubles the energy penalty by simultaneously increasing both heating and cooling utility demands.",
+    sec_kpi: "Guarantees 20–35% reduction in plant-wide external heating and cooling utilities with reduced network complexity.",
+    equipment_scope: [
+      "Process simulation software integrations (Aspen Plus, Pro/II, thermodynamic pinch solvers)",
+      "Automated cross-unit thermal bypass and enthalpy control valves",
+      "Multi-stream plate-fin and shell-and-tube heat exchanger banks",
+      "Continuous supervisory exergy M&V telemetry across all balance-of-plant interfaces"
+    ],
+    roi_payback: "12 to 18 months, with capex savings on future equipment often paying for the entire implementation before installation."
+  },
+{
+    id: "srv-006",
     slug: "engineering-design-consultancy",
     title: "Engineering Design and Consultancy Services for Water, Wastewater and Desalination Systems",
     summary:
@@ -46,7 +296,7 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     hero_image: "https://images.hostinger.com/e5c328ee-2778-4da7-ba8a-5e933f55fcfa.png",
     icon: "Compass",
-    position: 1,
+    position: 6,
     is_published: true,
     locale: "en",
     seo_title: "Water, Wastewater & Desalination Engineering Design & Consultancy | Exergy Solutions Dubai",
@@ -84,8 +334,8 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     roi_payback: "Pre-construction design optimization typically slashes initial capex by 12–18% with operational payback under 14 months.",
   },
-  {
-    id: "srv-002",
+{
+    id: "srv-007",
     slug: "water-treatment-systems-design-installation",
     title: "Water Treatment Systems Design, Installation and Maintenance",
     summary:
@@ -100,7 +350,7 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     hero_image: "https://images.hostinger.com/7953796b-93b0-49f3-8314-6db64a5896f2.png",
     icon: "Filter",
-    position: 2,
+    position: 7,
     is_published: true,
     locale: "en",
     seo_title: "Water Treatment Systems Design, Installation & Maintenance | Exergy Solutions",
@@ -138,8 +388,8 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     roi_payback: "Typical installation payback between 12 to 20 months through reduced chemical consumption and lower electricity bills.",
   },
-  {
-    id: "srv-003",
+{
+    id: "srv-008",
     slug: "water-quality-improvement-treatment",
     title: "Water Quality Improvement and Treatment Services",
     summary:
@@ -154,7 +404,7 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     hero_image: "https://images.hostinger.com/e5c328ee-2778-4da7-ba8a-5e933f55fcfa.png",
     icon: "Sparkles",
-    position: 3,
+    position: 8,
     is_published: true,
     locale: "en",
     seo_title: "Water Quality Improvement & Treatment Services Dubai | Exergy Solutions",
@@ -192,8 +442,8 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     roi_payback: "Payback in 8 to 15 months through extended equipment lifetime, zero acid descaling shutdowns, and lower blowdown losses.",
   },
-  {
-    id: "srv-004",
+{
+    id: "srv-009",
     slug: "seawater-brackish-water-desalination",
     title: "Seawater and Brackish Water Desalination Systems",
     summary:
@@ -208,7 +458,7 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     hero_image: "https://images.hostinger.com/7953796b-93b0-49f3-8314-6db64a5896f2.png",
     icon: "Waves",
-    position: 4,
+    position: 9,
     is_published: true,
     locale: "en",
     seo_title: "Seawater & Brackish Water Desalination Systems Dubai | Exergy Solutions",
@@ -246,8 +496,8 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     roi_payback: "Energy recovery upgrades pay for themselves in 14 to 22 months through massive monthly electricity bill savings.",
   },
-  {
-    id: "srv-005",
+{
+    id: "srv-010",
     slug: "waste-management-resource-recovery-valorisation",
     title: "Waste Management, Resource Recovery and Waste Valorisations Services",
     summary:
@@ -262,7 +512,7 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     hero_image: "https://images.hostinger.com/e5c328ee-2778-4da7-ba8a-5e933f55fcfa.png",
     icon: "Recycle",
-    position: 5,
+    position: 10,
     is_published: true,
     locale: "en",
     seo_title: "Waste Management & Resource Valorisation Services Dubai | Exergy Solutions",
@@ -300,8 +550,8 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     roi_payback: "Direct revenue from reclaimed water, generated energy, and eliminated disposal gate fees yields 16–26 month payback.",
   },
-  {
-    id: "srv-006",
+{
+    id: "srv-011",
     slug: "municipal-wastewater-treatment-reuse",
     title: "Municipal Wastewater Treatment, Reuse and Resource Recovery Systems",
     summary:
@@ -316,7 +566,7 @@ export const servicesSeed: ServiceSeed[] = [
     ],
     hero_image: "https://images.hostinger.com/7953796b-93b0-49f3-8314-6db64a5896f2.png",
     icon: "Building2",
-    position: 6,
+    position: 11,
     is_published: true,
     locale: "en",
     seo_title: "Municipal Wastewater Treatment & Reuse Systems Dubai | Exergy Solutions",
