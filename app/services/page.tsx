@@ -83,6 +83,44 @@ export default async function ServicesPage() {
         </div>
       </section>
 
+      {/* What is Exergy Explainer Banner */}
+      <section className="py-12 bg-gradient-to-r from-[#0A1A2F] via-[#0E2838] to-[#0A1A2F] text-white border-b border-teal-500/30">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-cyan-950 border border-cyan-400/40 text-cyan-300 font-mono text-[10px] font-bold uppercase tracking-wider">
+                <Sparkles className="w-3 h-3 text-cyan-400" />
+                <span>Second-Law Foundation</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-white">
+                What is Exergy?
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
+                Energy is always conserved (1st Law). Exergy is the <strong>useful work potential</strong> that can actually perform mechanical or thermal work (2nd Law).
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+              <div className="text-xs font-bold text-amber-300">
+                Why Standard Audits Miss It
+              </div>
+              <p className="text-xs text-slate-300 font-sans leading-relaxed">
+                Conventional audits only count total kWh and BTUs, treating lukewarm 35°C drain water the same as 1200°C furnace heat. They miss where useful capacity is permanently destroyed.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+              <div className="text-xs font-bold text-emerald-300">
+                How Our Services Apply It
+              </div>
+              <p className="text-xs text-slate-300 font-sans leading-relaxed">
+                We eliminate thermodynamic lift in chillers, preserve high-grade steam exergy, recover 98% of SWRO brine pressure, and match Pinch composite curves to cut plant bills by 20–30%.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Services Grid with Clear Division Separation */}
       <section className="py-20 bg-slate-50 text-slate-900">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
