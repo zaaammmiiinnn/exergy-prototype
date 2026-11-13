@@ -181,6 +181,24 @@ export default function AdminProfilePage() {
     }
   };
 
+  const formattedDateTime = (isoStr?: string) => {
+    if (!isoStr) return "N/A";
+    try {
+      const d = new Date(isoStr);
+      return d.toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      });
+    } catch {
+      return isoStr;
+    }
+  };
+
   return (
     <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-6">
       {/* Top Header Row with Breadcrumb & Action */}
@@ -329,6 +347,16 @@ export default function AdminProfilePage() {
                   </span>
                   <span className="font-mono text-slate-600 text-[11px]">
                     {formattedDate(profile?.created_at)}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between text-xs py-1">
+                  <span className="text-slate-500 flex items-center gap-1.5 font-mono">
+                    <Clock className="w-3.5 h-3.5 text-[#0c758d]" />
+                    <span>Last Login:</span>
+                  </span>
+                  <span className="font-mono text-slate-700 font-semibold text-[11px]">
+                    {formattedDateTime(profile?.last_login_at)}
                   </span>
                 </div>
 
