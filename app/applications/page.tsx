@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { servicesSeed } from "@/content/seed/services";
 import { industriesSeed } from "@/content/seed/industries";
+import { caseStudiesSeed } from "@/content/seed/case-studies";
 import { MotionDiv } from "@/components/site/motion";
 import { CTABand } from "@/components/site/cta-band";
 import { ArrowRight, Layers, CheckCircle2 } from "lucide-react";
@@ -112,6 +113,116 @@ export default function ApplicationsPage() {
                     className="text-xs text-slate-500 hover:text-slate-800"
                   >
                     Request audit
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Engineering Case Studies */}
+      <section className="py-20 bg-slate-50 text-slate-900 border-t border-slate-200">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="mb-12">
+            <span className="text-teal-700 font-mono text-xs uppercase font-semibold">
+              Verified Field Studies
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+              Featured Engineering Case Studies
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
+              Real-world pumping and district cooling system analyses compiled and led by our principal engineering team.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {caseStudiesSeed.map((study) => (
+              <div
+                key={study.id}
+                className="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between shadow-xs"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className="px-2.5 py-1 rounded bg-teal-50 text-teal-800 border border-teal-200 font-mono text-xs font-semibold">
+                      {study.sector}
+                    </span>
+                    <span className="text-xs font-medium text-slate-500">
+                      {study.clientLabel}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-slate-900 mb-3">
+                    {study.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                    {study.summary}
+                  </p>
+
+                  {/* Key Metrics */}
+                  <div className="grid grid-cols-2 gap-3 mb-6">
+                    {study.metrics.map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="bg-slate-50 border border-slate-200 rounded-xl p-3"
+                      >
+                        <div className="text-[11px] font-mono uppercase text-slate-500">
+                          {metric.label}
+                        </div>
+                        <div className="text-sm font-bold text-slate-900 mt-0.5">
+                          {metric.value}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* System Specs */}
+                  <div className="mb-5">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold mb-2">
+                      System &amp; Scope
+                    </h4>
+                    <ul className="space-y-1.5 text-xs text-slate-600">
+                      {study.systemSpecs.map((spec, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Methodology */}
+                  <div className="mb-6">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold mb-2">
+                      Engineering Methodology
+                    </h4>
+                    <ul className="space-y-1.5 text-xs text-slate-600">
+                      {study.methodology.map((step, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <Layers className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+                  <div>
+                    <span className="font-semibold text-slate-700">
+                      Lead Engineer: {study.leadEngineer}
+                    </span>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      {study.credentials}
+                    </p>
+                  </div>
+                  <Link
+                    href="/assessment"
+                    className="text-xs font-semibold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1.5 shrink-0"
+                  >
+                    <span>Request similar study</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>

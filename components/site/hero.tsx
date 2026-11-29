@@ -204,10 +204,10 @@ export function Hero() {
               {/* Stat 1 */}
               <div>
                 <div className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                  30–45%
+                  25–30%
                 </div>
                 <div className="text-xs text-white/80 mt-1 leading-snug">
-                  Typical energy saved
+                  Typical resource cut
                 </div>
               </div>
 

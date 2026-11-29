@@ -12,12 +12,12 @@ interface IndustryBar {
 }
 
 const BAR_CHART_DATA: IndustryBar[] = [
-  { name: "Oil & Gas", code: "OG", pct: 32 },
-  { name: "Power", code: "PW", pct: 28 },
-  { name: "Manufacturing", code: "MF", pct: 38 },
-  { name: "Paper & Pulp", code: "PP", pct: 42 },
-  { name: "Food & Bev", code: "FB", pct: 35 },
-  { name: "Water Utilities", code: "WU", pct: 40 },
+  { name: "Oil & Gas", code: "OG", pct: 21.4 },
+  { name: "Power", code: "PW", pct: 16.8 },
+  { name: "Manufacturing", code: "MF", pct: 27.6 },
+  { name: "Paper & Pulp", code: "PP", pct: 31.2 },
+  { name: "Food & Bev", code: "FB", pct: 25.8 },
+  { name: "Water Utilities", code: "WU", pct: 28.4 },
 ];
 
 export function ImpactMetrics() {
@@ -88,9 +88,9 @@ export function ImpactMetrics() {
                   </span>
                   <div className="font-heading text-2xl sm:text-3xl font-bold text-[#12232b] tracking-tight">
                     <span className="font-mono text-[#0c758d]">
-                      <CountUp to={30} duration={1.2} />–<CountUp to={45} duration={1.2} suffix="%" />
+                      <CountUp to={25} duration={1.2} />–<CountUp to={30} duration={1.2} suffix="%" />
                     </span>{" "}
-                    typical energy saved
+                    typical resource cut
                   </div>
                 </div>
                 <div className="font-mono text-xs text-slate-400 text-left sm:text-right">
@@ -111,12 +111,12 @@ export function ImpactMetrics() {
                   </div>
 
                   {BAR_CHART_DATA.map((bar, idx) => {
-                    const heightPct = (bar.pct / 50) * 100;
+                    const heightPct = (bar.pct / 36) * 100;
                     return (
                       <div key={bar.code} className="flex flex-col items-center h-full justify-end relative z-10 group">
                         {/* Tooltip on hover / value on top */}
                         <span className="font-mono text-[10px] sm:text-xs text-[#0c758d] font-bold mb-1.5 opacity-90 group-hover:scale-110 transition-transform">
-                          <CountUp to={bar.pct} suffix="%" duration={1.2} />
+                          <CountUp to={bar.pct} suffix="%" duration={1.2} decimals={1} />
                         </span>
 
                         {/* Animated Bar */}
@@ -153,7 +153,7 @@ export function ImpactMetrics() {
             {/* Bottom info strip */}
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[10px] font-mono text-slate-400">
               <span>SAMPLE: 48 REGIONAL INDUSTRIAL FACILITIES</span>
-              <span className="text-[#30a66a] font-semibold">VERIFIED AVERAGE: 37.4% REDUCTION</span>
+              <span className="text-[#30a66a] font-semibold">VERIFIED AVERAGE: 25.2% REDUCTION</span>
             </div>
           </div>
 
